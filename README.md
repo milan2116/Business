@@ -1,0 +1,46 @@
+﻿# GrantForge
+
+A lightweight EU/BG startup funding navigator for technology founders.
+
+## What it does
+
+- Browse and filter EU, EIT, Eureka/Eurostars, ISUN/EUMIS, and Bulgarian Ministry funding routes.
+- Open programme detail pages with eligibility, costs, documents, evaluation criteria, source links, and related programmes.
+- Check founder eligibility before generating documents.
+- Generate programme-specific application packs through a local Ollama model, with deterministic fallback templates if Ollama is offline.
+- Monitor official sources and refresh normalized records from source adapters that check robots.txt and rate-limit requests.
+
+## Local setup
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the website:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Ollama AI
+
+The document generator calls Ollama at `http://127.0.0.1:11434` by default. The app defaults to `gemma3:1b` because it is fast on local machines.
+
+```bash
+ollama serve
+ollama pull gemma3:1b
+```
+
+Optional environment variables:
+
+```bash
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=gemma3:1b
+OLLAMA_TIMEOUT_MS=15000
+```
+
+If Ollama is unavailable or takes longer than `OLLAMA_TIMEOUT_MS`, the app still returns programme-specific deterministic templates.
